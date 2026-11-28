@@ -32,5 +32,15 @@ Publicacion::~Publicacion()
         cout<<"Publicacion Eliminada"<<endl;
 }
 
+void Publicacion::mostrarInformacion(){
+    cout<<"Codigo = "<<codigo<<endl;
+    cout<<"Titulo ="<<titulo<<endl;
+    cout<<"Año ="<<anio_edicion<<endl;
+    cout<<"Precio Base ="<<precioBase<<endl;
+}
+
+float Publicacion::precioFinal(){
+    return 0.0;
+}
 
 #endif
