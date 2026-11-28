@@ -13,14 +13,14 @@ class Venta
 private:
     int codigoVenta;
     Fecha fechaVenta;
-    vector<Publicacion> articulosVendidos;
+    vector<Publicacion*> articulosVendidos;
 public:
     Venta();
     Venta(int, Fecha);
     ~Venta();
     void listarArticulos();
     float montoTotal();
-    void agregarPublicacion(Publicacion);
+    void agregarPublicacion(Publicacion*);
     Fecha getFechaVenta()const
     {
         return fechaVenta;
@@ -31,12 +31,41 @@ public:
     }
 };
 
-Venta::Venta(): codigoVenta(0), fechaVenta() {}
-Venta::Venta(int codigo, Fecha fecha): codigoVenta(codigo), fechaVenta(fecha) {}
+Venta::Venta(): codigoVenta(0), fechaVenta() 
+{
+    cout<<"Venta Creada"<<endl;
+}
+Venta::Venta(int codigo, Fecha fecha): codigoVenta(codigo), fechaVenta(fecha) 
+{
+    cout<<"Venta Creada"<<endl;
+}
 
 Venta::~Venta()
 {
+    cout<<"Venta Destruida"<<endl;
 }
 
+void Venta:: listarArticulos()
+{
+    for(Publicacion *P : articulosVendidos)
+    {
+        P->mostrarInformacion();
+    }
+}
+
+float Venta::montoTotal()
+{
+    float total = 0;
+    for (size_t i = 0; i < articulosVendidos.size(); i++)
+    {
+        total += articulosVendidos[i]->precioFinal();
+    }
+    return total;
+}
+
+void Venta::agregarPublicacion(Publicacion *p)
+{
+    articulosVendidos.push_back(p);
+}
 
 #endif
