@@ -50,6 +50,7 @@ void Venta:: listarArticulos()
     for(Publicacion *P : articulosVendidos)
     {
         P->mostrarInformacion();
+        cout<<"= = = = = = "<<endl;
     }
 }
 

@@ -13,7 +13,7 @@ private:
     int volumen;
     string tema;
 public:
-    Revista(int codigo, string titulo, int anio, double precio, int num, int vol, string tema);
+    Revista(int codigo, string titulo, int anio, float precio, int num, int vol, string tema);
     ~Revista() override;
     void mostrarInformacion() override;
     int ObtenerISSN();
@@ -22,14 +22,14 @@ public:
     float precioFinal() override;
 };
 
-Revista :: Revista(int codigo, string titulo, int anio, double precio, int num, int vol, string tema): Publicacion(codigo,titulo, precio, anio), numero(num), volumen(vol), tema(tema) {}
+Revista :: Revista(int codigo, string titulo, int anio, float precio, int num, int vol, string tema): Publicacion(codigo,titulo, precio, anio), numero(num), volumen(vol), tema(tema) {}
 
 void Revista :: mostrarInformacion(){
-    cout<<"Datos de la Revista";
+    cout<<"Datos de la Revista"<<endl;
     Publicacion::mostrarInformacion();
-    cout<<"Numero ="<<numero<<endl;
-    cout<<"Volumen ="<<volumen<<endl;
-    cout<<"Campo (Donde esta Dirigido) ="<<tema<<endl;
+    cout<<"Numero : "<<numero<<endl;
+    cout<<"Volumen : "<<volumen<<endl;
+    cout<<"Campo (Donde esta Dirigido) :"<<tema<<endl;
 }
 
 int Revista :: ObtenerISSN(){

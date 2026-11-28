@@ -24,10 +24,10 @@ public:
 Libro :: Libro(int codigo, string titulo, int anio,float precio, string editorial, string autor, bool BS) : Publicacion(codigo,titulo, precio, anio), NombreEditorial(editorial), NombreAutor(autor), bestSeller(BS) {} 
 
 void Libro :: mostrarInformacion(){
-    cout<<"Datos Del Libro";
+    cout<<"Datos Del Libro"<<endl;
     Publicacion::mostrarInformacion();
-    cout<<"Nombre de la Editorial"<<NombreEditorial<<endl;
-    cout<<"Nombre del Autor"<<NombreAutor<<endl;
+    cout<<"Nombre de la Editorial : "<<NombreEditorial<<endl;
+    cout<<"Nombre del Autor : "<<NombreAutor<<endl;
     bestSeller ? cout<<"Es Best Seller"<<endl : cout<<"No es Best Seller"<<endl;
 }
 
