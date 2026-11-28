@@ -26,10 +26,7 @@ Revista :: Revista(int codigo, string titulo, int anio, double precio, int num, 
 
 void Revista :: mostrarInformacion(){
     cout<<"Datos de la Revista";
-    cout<<"Codigo = "<<Publicacion::codigo<<endl;
-    cout<<"Titulo ="<<Publicacion::titulo<<endl;
-    cout<<"Año ="<<Publicacion::anio_edicion<<endl;
-    cout<<"Precio Base ="<<Publicacion::precioBase<<endl;
+    Publicacion::mostrarInformacion();
     cout<<"Numero ="<<numero<<endl;
     cout<<"Volumen ="<<volumen<<endl;
     cout<<"Campo (Donde esta Dirigido) ="<<tema<<endl;

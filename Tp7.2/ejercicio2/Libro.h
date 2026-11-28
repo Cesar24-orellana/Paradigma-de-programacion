@@ -11,20 +11,18 @@ private:
     bool bestSeller;
 public:
     Libro(int codigo, string titulo, int anio,double precio, string editorial, string autor, bool BS);
-    void Informacion();
+    ~Libro() override;
+    void mostrarInformacion() override;
     int ObtenerISBN();
     bool esBestSeller();
-    double PrecioImpuesto();
+    float precioFinal() override;
 };
 
 Libro :: Libro(int codigo, string titulo, int anio,double precio, string editorial, string autor, bool BS) : Publicacion(codigo,titulo, precio, anio), NombreEditorial(editorial), NombreAutor(autor), bestSeller(BS) {} 
 
-void Libro :: Informacion(){
+void Libro :: mostrarInformacion(){
     cout<<"Datos Del Libro";
-    cout<<"Codigo = "<<Publicacion::codigo<<endl;
-    cout<<"Titulo ="<<Publicacion::titulo<<endl;
-    cout<<"Año ="<<Publicacion::anio_edicion<<endl;
-    cout<<"Precio Base ="<<Publicacion::precioBase<<endl;
+    Publicacion::mostrarInformacion();
     cout<<"Nombre de la Editorial"<<NombreEditorial<<endl;
     cout<<"Nombre del Autor"<<NombreAutor<<endl;
     bestSeller ? cout<<"Es Best Seller"<<endl : cout<<"No es Best Seller"<<endl;
@@ -38,8 +36,8 @@ bool Libro :: esBestSeller(){
     return bestSeller;
 }
 
-double Libro :: PrecioImpuesto(){
-    double Total;
+float Libro :: precioFinal(){
+    float Total;
     bestSeller ? Total = Publicacion::precioBase*1.1 : Total = Publicacion::precioBase;
     Total *= 1.21;     // Total <-- Total + Total*0.21
     return Total;
