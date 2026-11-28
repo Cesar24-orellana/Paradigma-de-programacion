@@ -1,3 +1,6 @@
+#ifndef LIBRO_H_
+#define LIBRO_H_
+
 #include <iostream>
 using namespace std;
 
@@ -10,7 +13,7 @@ private:
     string NombreAutor;
     bool bestSeller;
 public:
-    Libro(int codigo, string titulo, int anio,double precio, string editorial, string autor, bool BS);
+    Libro(int codigo, string titulo, int anio,float precio, string editorial, string autor, bool BS);
     ~Libro() override;
     void mostrarInformacion() override;
     int ObtenerISBN();
@@ -18,7 +21,7 @@ public:
     float precioFinal() override;
 };
 
-Libro :: Libro(int codigo, string titulo, int anio,double precio, string editorial, string autor, bool BS) : Publicacion(codigo,titulo, precio, anio), NombreEditorial(editorial), NombreAutor(autor), bestSeller(BS) {} 
+Libro :: Libro(int codigo, string titulo, int anio,float precio, string editorial, string autor, bool BS) : Publicacion(codigo,titulo, precio, anio), NombreEditorial(editorial), NombreAutor(autor), bestSeller(BS) {} 
 
 void Libro :: mostrarInformacion(){
     cout<<"Datos Del Libro";
@@ -42,3 +45,10 @@ float Libro :: precioFinal(){
     Total *= 1.21;     // Total <-- Total + Total*0.21
     return Total;
 }
+
+Libro::~Libro()
+{
+    cout<<"Libro Destruido"<<endl;
+}
+
+#endif
