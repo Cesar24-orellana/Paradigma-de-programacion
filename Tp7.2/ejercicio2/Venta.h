@@ -67,6 +67,7 @@ float Venta::montoTotal()
 void Venta::agregarPublicacion(Publicacion *p)
 {
     articulosVendidos.push_back(p);
+    cout<<"- - Articulo Agregado - -"<<endl;
 }
 
 #endif

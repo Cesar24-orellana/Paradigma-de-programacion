@@ -43,6 +43,7 @@ void Libreria::listarVentaPorFecha(Fecha fecha)
         if (fecha == v->getFechaVenta())
         {
             v->listarArticulos();
+            cout<<"= = = = = = = = = = "<<endl;
         }
         
     }
