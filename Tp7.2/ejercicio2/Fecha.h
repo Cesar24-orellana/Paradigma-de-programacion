@@ -1,5 +1,5 @@
 /*
- * Fecha.h
+ * Fecha.h		--- PROPORCIONADO POR LA CATEDRA ----
  */
 
 #ifndef FECHA_H_
@@ -34,13 +34,17 @@ public:
 	//Operacion que transforma una fecha a string
     string toString();
 };
-//Sobrecarga del operador - como función
+//Sobrecarga del operador - como funciï¿½n
 //externa de la clase Fecha
 int operator-(Fecha fecha1, Fecha fecha2) ;
 
-//Sobrecarga del operador < como función
+//Sobrecarga del operador < como funciï¿½n
 //externa de la clase Fecha
 bool operator<(Fecha fecha1, Fecha fecha2);
 
+
+//Sobrecarga de operador == como funciÃ³n
+//externa de la clase Fecha
+bool operator==(Fecha fecha1, Fecha fecha2);
 
 #endif /* FECHA_H_ */
