@@ -15,10 +15,15 @@ Aerolinea::Aerolinea(string nombre) {
 	this->nombre=nombre;
 }
 
-void Aerolinea::crearVuelo(int cod, Fecha fecha, double monto, string codAuto)
+void Aerolinea::crearVuelo(int cod, Fecha fecha, double monto, vector<Cliente*> pasajeros)
 {
-	if (codAuto == "-") vuelos.push_back(new Nacional(cod,fecha,monto));
-	else vuelos.push_back(new Internacional(cod, fecha, monto, codAuto));
+	Vuelo* nuevoVuelo = new Nacional(cod,fecha,monto,pasajeros);
+	vuelos.push_back(nuevoVuelo);
+}
+void Aerolinea::crearVuelo(int cod, Fecha fecha, double monto,  vector<Cliente*> pasajeros, string codAuto)
+{
+	Vuelo* nuevoVuelo = new Internacional(cod,fecha,monto,pasajeros,codAuto);
+	vuelos.push_back(nuevoVuelo);
 
 }
 
@@ -27,12 +32,19 @@ void Aerolinea::escribirResumen(){
 	int cancelados = 0, vigentes;
 	double montoNeto = 0, montoVuelo;
 	cout<<endl;
-	for(Vuelo *v: vuelos)
+	for (size_t i = 0; i < vuelos.size(); i++)
 	{
-		montoVuelo = v->calcularMontoNeto();
+		montoVuelo = vuelos[i]->calcularMontoNeto();
 		if(montoVuelo > 0) montoNeto += montoVuelo;
-		else cancelados++;
+		else cancelados++; 
 	}
+	
+	// for(Vuelo *v: vuelos)
+	// {
+	// 	montoVuelo = v->calcularMontoNeto();
+	// 	if(montoVuelo > 0) montoNeto += montoVuelo;
+	// 	else cancelados++;
+	// }
 	// . . .
 	vigentes = vuelos.size() - cancelados;
 

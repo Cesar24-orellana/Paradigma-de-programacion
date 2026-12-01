@@ -6,11 +6,11 @@
 class Nacional : public Vuelo
 {
 private:
-    static const double TARIFA_CABOTAJE = 15000;
+    static const int TARIFA_CABOTAJE = 15000;
 protected:
     double calcularImpuestos();
 public:
-    Nacional(int, Fecha, double);
+    Nacional(int, Fecha, double, vector<Cliente*>);
     ~Nacional() override;
 };
 

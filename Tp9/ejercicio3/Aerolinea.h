@@ -22,7 +22,8 @@ class Aerolinea {
 	vector<Vuelo*> vuelos;
 public:
 	Aerolinea(string);
-	void crearVuelo(int, Fecha, double, string = "-");
+	void crearVuelo(int, Fecha, double,vector<Cliente*>);
+	void crearVuelo(int, Fecha, double, vector<Cliente*>, string);
 	void escribirResumen();
 	virtual ~Aerolinea();
 };

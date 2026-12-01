@@ -26,7 +26,7 @@ protected:
 	double calcularMontoPasajes();
 
 public:
-	Vuelo(int, Fecha, double);
+	Vuelo(int, Fecha, double, vector<Cliente*>);
 	void cargarPasajero(Cliente*);
 	int getCodigo();
 	double calcularMontoNeto();

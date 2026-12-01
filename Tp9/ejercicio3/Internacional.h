@@ -7,11 +7,11 @@ class Internacional : public Vuelo
 {
 private:
     string codAutorizacion;
-    static const double IMPUESTO_PAIS = 55000;
+    static const int IMPUESTO_PAIS = 55000;
 protected:
     double calcularImpuestos();
 public:
-    Internacional(int, Fecha, double, string);
+    Internacional(int, Fecha, double, vector<Cliente*>, string);
     ~Internacional();
 };
 

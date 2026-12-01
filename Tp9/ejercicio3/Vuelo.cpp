@@ -12,10 +12,11 @@
 // COMPLETAR Y/O MODIFICAR IMPLEMENTACION SEGUN CORRESPONDA EN CADA CASO
 // --------------------------------------------------------------------------
 
-Vuelo::Vuelo(int cod, Fecha fecha, double monto) {
+Vuelo::Vuelo(int cod, Fecha fecha, double monto, vector<Cliente*> clientes) {
 	this->codigo=cod;
 	this->fecha=fecha;
 	this->montoPasaje=monto;
+	this->pasajeros = clientes;
 }
 
 double Vuelo::calcularImpuestos(){
