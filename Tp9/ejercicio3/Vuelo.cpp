@@ -25,6 +25,11 @@ double Vuelo::calcularImpuestos(){
 	return 0;
 }
 
+void Vuelo::cargarPasajero(Cliente* pasajero)
+{
+	pasajeros.push_back(pasajero);
+}
+
 double Vuelo::calcularMontoPasajes(){
 	int cantidad=0;
 

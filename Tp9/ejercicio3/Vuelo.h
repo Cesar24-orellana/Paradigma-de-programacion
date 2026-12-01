@@ -27,6 +27,7 @@ protected:
 
 public:
 	Vuelo(int, Fecha, double);
+	void cargarPasajero(Cliente*);
 	int getCodigo();
 	double calcularMontoNeto();
 	virtual ~Vuelo();
