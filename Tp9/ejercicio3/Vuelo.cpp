@@ -28,9 +28,11 @@ double Vuelo::calcularImpuestos(){
 double Vuelo::calcularMontoPasajes(){
 	int cantidad=0;
 
-	// . . .
-
-	return 0;
+	for (size_t i = 0; i < pasajeros.size(); i++)
+	{
+		cantidad++;
+	}
+	return cantidad*montoPasaje;		// Puedo usar pasajeros.size() para la cant
 }
 
 int Vuelo::getCodigo(){
@@ -39,9 +41,11 @@ int Vuelo::getCodigo(){
 
 double Vuelo::calcularMontoNeto(){
 
-	// . . .
+	double monto = calcularMontoPasajes();
+	double impuestos = calcularImpuestos();
+	return monto - impuestos;
 
-	return 0;
+	// return 0;
 }
 
 Vuelo::~Vuelo() {

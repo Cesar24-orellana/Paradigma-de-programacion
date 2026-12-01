@@ -20,9 +20,9 @@ class Vuelo {
 	int codigo;
 	Fecha fecha;
 	double montoPasaje;
-	vector<Cliente*> clientes; 
 protected:
-	double calcularImpuestos();
+	vector<Cliente*> pasajeros; 
+	virtual double calcularImpuestos() = 0;
 	double calcularMontoPasajes();
 
 public:
