@@ -10,6 +10,8 @@
 #include <iostream>
 #include <vector>
 #include "Vuelo.h"
+#include "Nacional.h"
+#include "Internacional.h"
 
 // --------------------------------------------------------------------------
 // COMPLETAR Y/O MODIFICAR IMPLEMENTACION SEGUN CORRESPONDA EN CADA CASO
@@ -17,10 +19,10 @@
 
 class Aerolinea {
 	string nombre;
-
+	vector<Vuelo*> vuelos;
 public:
 	Aerolinea(string);
-	void crearVuelo(/* . . . */);
+	void crearVuelo(int, Fecha, double, string = "-");
 	void escribirResumen();
 	virtual ~Aerolinea();
 };

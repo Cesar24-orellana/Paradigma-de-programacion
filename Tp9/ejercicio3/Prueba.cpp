@@ -20,7 +20,7 @@ int main() {
 
 
 	//Agregar 1 vuelo Nacional con 3 pasajeros, uno de ello viajero frecuente
-
+	Vuelo *vueloNacional1 = new Nacional(101,Fecha(25,11,2026),250000);
 
 	//Agregar 1 vuelo Nacional con 2 pasajeros, ambos viajeros frecuentes
 
